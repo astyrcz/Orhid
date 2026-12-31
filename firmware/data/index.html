@@ -43,7 +43,7 @@
 <div id="scrim" hidden></div>
 <aside id="panel" role="dialog" aria-modal="true" aria-label="Settings" hidden>
   <div class="head">
-    <div class="seg" id="tabs"><button data-tab="paste">Paste</button><button data-tab="network">Network</button><button data-tab="settings">Settings</button><button data-tab="log">Log</button></div>
+    <div class="seg" id="tabs"><button data-tab="paste">Paste</button><button data-tab="network">Network</button><button data-tab="settings">Settings</button><button data-tab="log">Log</button><button data-tab="about">About</button></div>
     <button class="btn" id="closePanel">Done</button>
   </div>
   <div class="body">
@@ -88,6 +88,17 @@
       <form id="resetForm"><h2>Erase everything</h2><p>Removes saved networks and passwords. New random passwords are printed on the serial console, so make sure you can read it.</p><div class="pair"><input id="resetPassword" type="password" aria-label="Hotspot password" placeholder="Hotspot password" autocomplete="off" required><button class="btn danger">Erase</button></div><div id="resetMessage" class="msg" role="status"></div></form>
     </section>
     <section id="tab-log" hidden><div><div class="pair"><p>Actions on this page since it was opened.</p><button class="btn" id="clearLog">Clear</button></div><div id="eventLog"></div></div></section>
+    <section id="tab-about" hidden>
+      <div class="about"><img src="/icon.png" width="96" height="96" alt=""><h2>Orhid</h2><p id="aboutVersion"></p>
+        <p>A USB keyboard and mouse you control from a browser. The name is short for Open Remote Human Interface Device.</p>
+        <p>Aleksander Styrcz<br><a href="https://byaleksander.com" target="_blank" rel="noopener">© <span id="aboutYear">2026</span> byAleksander</a></p>
+        <a class="btn primary" id="aboutFeedback" href="mailto:hello@byaleksander.com?subject=Orhid%20Feedback">Send Feedback</a>
+        <p>hello@byaleksander.com</p></div>
+      <div><div class="fact"><span>Website</span><a href="https://byaleksander.com/orhid/" target="_blank" rel="noopener">byaleksander.com/orhid</a></div>
+        <div class="fact"><span>Source code</span><a href="https://github.com/astyrcz/Orhid" target="_blank" rel="noopener">github.com/astyrcz/Orhid</a></div>
+        <div class="fact"><span>License</span><a href="https://github.com/astyrcz/Orhid/blob/main/LICENSE" target="_blank" rel="noopener">Apache 2.0</a></div></div>
+      <div><h2>Third-party software</h2><p>TinyUSB, ESPAsyncWebServer, AsyncTCP, ArduinoJson, the Arduino core for the ESP32 and ESP-IDF, each under its own license. <a href="https://github.com/astyrcz/Orhid/blob/main/NOTICE" target="_blank" rel="noopener">Copyrights and licenses</a></p></div>
+    </section>
   </div>
 </aside>
 <script src="/js/gate.js"></script>

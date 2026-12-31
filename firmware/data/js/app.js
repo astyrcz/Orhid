@@ -446,7 +446,7 @@
     if(name==="settings")followUpdate();
     tabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===name)));
     document.querySelectorAll("#panel section").forEach(s=>{s.hidden=s.id!=="tab-"+name;});
-    if(name!=="paste")savePref("tab",name);
+    if(name!=="paste"&&name!=="about")savePref("tab",name);
   }
   function openPanel(name){
     opener=document.activeElement;
@@ -465,6 +465,7 @@
   document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.open)));
   $("closePanel").addEventListener("click",closePanel);
   $("scrim").addEventListener("click",closePanel);
+  $("aboutYear").textContent=Math.max(2026,new Date().getFullYear());
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel();});
 
   // Paste a text here, and the device types it on the computer.
@@ -545,6 +546,10 @@
       const temp=Number(s.temperature_c);
       $("deviceTemp").textContent=Number.isFinite(temp)?Math.round(temp)+" °C":"Unknown";
       $("deviceVersion").textContent=s.software_version||"Unknown";
+      if(s.software_version){
+        $("aboutVersion").textContent="Version "+s.software_version;
+        $("aboutFeedback").href="mailto:hello@byaleksander.com?subject="+encodeURIComponent("Orhid "+s.software_version+" Feedback");
+      }
       $("deviceSerial").textContent=s.serial_number||"Unknown";
       $("deviceMemory").textContent=Math.round(s.memory_used/1024)+" of "+Math.round(s.memory_total/1024)+" KB";
       if(document.activeElement!==$("wifiTxPower"))$("wifiTxPower").value=String(s.wifi_tx_power);

@@ -89,7 +89,8 @@ body.touch{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
 #panel .head{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid var(--line)}
 .typing #panel .head{padding-top:12px}
 #tabs{display:flex;flex:1}
-#tabs button{flex:1;min-height:36px;padding:0 6px}
+#tabs button{flex:auto;min-height:36px;padding:0 2px}
+@media(max-width:374px){#panel .head{gap:6px;padding-inline:8px}#tabs button{font-size:12px}#closePanel{padding:0 9px}}
 #panel .body{flex:1;overflow:auto;padding:4px 20px calc(24px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #panel section>div,#panel section>form{padding:18px 0;border-bottom:1px solid var(--line)}
 #panel section>:last-child{border:0}
@@ -105,6 +106,13 @@ body.touch{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
 .pair{display:flex;gap:8px;align-items:center}.pair>:first-child{flex:1}
 .fact{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
 .fact span{color:var(--dim)}.fact b,.fact a{font-weight:500;color:var(--ink);overflow-wrap:anywhere;text-align:right}
+.about{text-align:center}
+.about img{display:block;margin:14px auto 12px;border-radius:21px}
+#panel .about h2{font-size:22px;margin:0 0 2px}
+#panel .about p{margin:0 auto 16px;max-width:320px}
+#panel .about .btn{display:inline-flex;align-items:center;text-decoration:none;margin-bottom:10px}
+#panel .about p:last-child{margin:0 auto;user-select:text;-webkit-user-select:text}
+#panel p a{color:var(--ink)}
 .msg{font-size:13px;color:var(--dim);margin-top:10px}.msg:empty{display:none}
 .msg.error{color:var(--bad)}.msg.good{color:var(--ok)}
 .net{padding:9px 0;border-top:1px solid var(--line)}
