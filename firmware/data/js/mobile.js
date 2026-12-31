@@ -38,7 +38,7 @@ Orhid.CHARS = (() => {
   return CHAR_HID;
 })();
 
-// Touch screens: trackpad, PC key strip and the system keyboard.
+// Touch screens: trackpad, computer key strip and the system keyboard.
 Orhid.attachNativeKeyboard = (ctx) => {
   "use strict";
   const { HID, MOD, state, press, release, toggleLatchedModifier, releaseLatchedModifiers, indexKeyElements, $, os, openPanel, pasteText } = ctx;
@@ -98,24 +98,27 @@ Orhid.attachNativeKeyboard = (ctx) => {
     "@paste": ["Paste text", '<rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v3H9V4.5M9 11h6M9 15h4"/>'],
     "@menu": ["Settings", '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>']
   };
+  // A Mac has no Insert, Print Screen or Menu key, so its strip fills those places differently.
   function stripRows() {
+    const mac = os() === "macos";
     const mods = { macos: [["AltLeft", "⌥"], ["MetaLeft", "⌘"]], windows: [["MetaLeft", "Win"], ["AltLeft", "Alt"]], linux: [["MetaLeft", "Super"], ["AltLeft", "Alt"]] }[os()];
     const ctrl = ["ControlLeft", "Ctrl"];
-    const spare = os() === "macos" ? [["Space", "Space", 2]] : [["PrintScreen", "PrtSc"], ["ContextMenu", "Menu"]];
+    const spare = mac ? [["Space", "Space", 2]] : [["PrintScreen", "PrtSc"], ["ContextMenu", "Menu"]];
     const arrows = [["ArrowLeft", "←"], ["ArrowDown", "↓"], ["ArrowRight", "→"]];
+    const del = ["Delete", mac ? "⌦" : "Del"];
     const twice = (key) => [key[0], key[1], 2];
     if (shape === "tiny") return [
-      [13, [["Escape", "Esc"], ["Tab", "Tab"], ["ShiftLeft", "Shift"], ctrl, ...mods, ["Delete", "Del"], ...arrows.slice(0, 1), ["ArrowUp", "↑"], ...arrows.slice(1), ["@paste"], ["@keyboard"]]]
+      [13, [["Escape", "Esc"], ["Tab", "Tab"], ["ShiftLeft", "Shift"], ctrl, ...mods, del, ...arrows.slice(0, 1), ["ArrowUp", "↑"], ...arrows.slice(1), ["@paste"], ["@keyboard"]]]
     ];
     if (shape === "wide") return [
       [14, [["Escape", "Esc"], ...F, ["Backspace", "⌫"]]],
-      [14, [["Tab", "Tab", 2], ["CapsLock", "Caps"], ["@paste"], ["ShiftLeft", "Shift", 2], ["Insert", "Ins"], ["Home", "Home"], ["PageUp", "PgUp"], ["Enter", "Enter", 2], ["@keyboard"], ["ArrowUp", "↑"], ["@menu"]]],
-      [14, [twice(ctrl), twice(mods[0]), twice(mods[1]), ["Delete", "Del"], ["End", "End"], ["PageDown", "PgDn"], ...spare, ...arrows]]
+      [14, [["Tab", "Tab", 2], ["CapsLock", "Caps"], ["@paste"], ...(mac ? [["ShiftLeft", "Shift", 3]] : [["ShiftLeft", "Shift", 2], ["Insert", "Ins"]]), ["Home", "Home"], ["PageUp", "PgUp"], ["Enter", mac ? "Return" : "Enter", 2], ["@keyboard"], ["ArrowUp", "↑"], ["@menu"]]],
+      [14, [twice(ctrl), twice(mods[0]), twice(mods[1]), del, ["End", "End"], ["PageDown", "PgDn"], ...spare, ...arrows]]
     ];
     return [
       [12, F],
-      [8, [["Escape", "Esc"], ["Tab", "Tab"], ["CapsLock", "Caps"], ["Insert", "Ins"], ["Home", "Home"], ["PageUp", "PgUp"], ["Backspace", "⌫"], ["Enter", "Enter"]]],
-      [8, [["ShiftLeft", "Shift"], ["@paste"], ["@keyboard"], ["Delete", "Del"], ["End", "End"], ["PageDown", "PgDn"], ["ArrowUp", "↑"], ["@menu"]]],
+      [8, [["Escape", "Esc"], ...(mac ? [["Tab", "Tab", 2], ["CapsLock", "Caps"]] : [["Tab", "Tab"], ["CapsLock", "Caps"], ["Insert", "Ins"]]), ["Home", "Home"], ["PageUp", "PgUp"], ["Backspace", "⌫"], ["Enter", mac ? "↩\ufe0e" : "Enter"]]],
+      [8, [["ShiftLeft", "Shift"], ["@paste"], ["@keyboard"], del, ["End", "End"], ["PageDown", "PgDn"], ["ArrowUp", "↑"], ["@menu"]]],
       [8, [ctrl, ...mods, ...spare, ...arrows]]
     ];
   }

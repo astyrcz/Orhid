@@ -69,7 +69,9 @@ Releases before 1.3.57 made the first password from the MAC address, which anyon
 
 ## Phone and tablet
 
-Touch screens show only the trackpad, the PC key strip and the system keyboard. On the strip, the keyboard key shows or hides the system keyboard and the sliders key opens Network, Settings and Log. Tap a modifier to apply it to the next key, or hold it. Settings > Screen switches between this and the desktop layout.
+Touch screens show only the trackpad, a strip of computer keys and the system keyboard. On the strip, the keyboard key shows or hides the system keyboard and the sliders key opens Network, Settings and Log. Tap a modifier to apply it to the next key, or hold it. Settings > Screen switches between this and the desktop layout.
+
+Settings > Controlled computer picks macOS, Windows or Linux, and the keys follow. A Mac gets Option, Command and F13 to F15; Insert, Print Screen, Menu and Num Lock appear only for Windows and Linux.
 
 Polish letters typed on the system keyboard are sent as right Alt plus a letter, so the computer must use the "Polish (Programmers)" layout on Windows or Linux, or "Polish" on a Mac. With another layout they come out as other characters or shortcuts. Other accented letters are not sent.
 

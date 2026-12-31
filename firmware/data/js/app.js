@@ -3,7 +3,7 @@
   // HID keyboard usage IDs (USB HID Usage Tables, Keyboard/Keypad page 0x07).
   const HID = {
     Escape:0x29, Backspace:0x2a, Tab:0x2b, Enter:0x28, Space:0x2c,
-    CapsLock:0x39, F1:0x3a,F2:0x3b,F3:0x3c,F4:0x3d,F5:0x3e,F6:0x3f,F7:0x40,F8:0x41,F9:0x42,F10:0x43,F11:0x44,F12:0x45,
+    CapsLock:0x39, F1:0x3a,F2:0x3b,F3:0x3c,F4:0x3d,F5:0x3e,F6:0x3f,F7:0x40,F8:0x41,F9:0x42,F10:0x43,F11:0x44,F12:0x45,F13:0x68,F14:0x69,F15:0x6a,
     PrintScreen:0x46,ScrollLock:0x47,Pause:0x48,Insert:0x49,Home:0x4a,PageUp:0x4b,Delete:0x4c,End:0x4d,PageDown:0x4e,
     ArrowRight:0x4f,ArrowLeft:0x50,ArrowDown:0x51,ArrowUp:0x52,NumLock:0x53,
     ContextMenu:0x65,
@@ -124,18 +124,28 @@
     windows:[["ControlLeft","Ctrl",1.5],["MetaLeft","Win",1.25],["AltLeft","Alt",1.25],["Space","",6],["AltRight","Alt",1.25],["MetaRight","Win",1.25],["ContextMenu","Menu",1.25],["ControlRight","Ctrl",1.25]],
     linux:[["ControlLeft","Ctrl",1.5],["MetaLeft","Super",1.25],["AltLeft","Alt",1.25],["Space","",6],["AltRight","AltGr",1.25],["MetaRight","Super",1.25],["ContextMenu","Menu",1.25],["ControlRight","Ctrl",1.25]]
   };
-  const NAV=[["PrintScreen","PrtSc"],["ScrollLock","ScrLk"],["Pause","Pause"],["Insert","Ins"],["Home","Home"],["PageUp","PgUp"],["Delete","Del"],["End","End"],["PageDown","PgDn"],0,0,0,0,["ArrowUp","↑"],0,["ArrowLeft","←"],["ArrowDown","↓"],["ArrowRight","→"]];
-  const NUM=[["NumLock","Num"],["NumpadDivide","/"],["NumpadMultiply","*"],["NumpadSubtract","−"],["Numpad7","7"],["Numpad8","8"],["Numpad9","9"],["NumpadAdd","+",0,0,"tall"],["Numpad4","4"],["Numpad5","5"],["Numpad6","6"],["Numpad1","1"],["Numpad2","2"],["Numpad3","3"],["NumpadEnter","Enter",0,0,"tall"],["Numpad0","0",0,0,"wide"],["NumpadDecimal","."]];
+  // Only keys that a keyboard made for that computer has. A Mac takes Print Screen, Scroll Lock and
+  // Pause as F13 to F15, has no Insert, and its number pad has Clear and = instead of Num Lock.
+  const PC_NAV=[["PrintScreen","PrtSc"],["ScrollLock","ScrLk"],["Pause","Pause"],["Insert","Ins"],["Home","Home"],["PageUp","PgUp"],["Delete","Del"],["End","End"],["PageDown","PgDn"],0,0,0,0,["ArrowUp","↑"],0,["ArrowLeft","←"],["ArrowDown","↓"],["ArrowRight","→"]];
+  const MAC_NAV=[["F13","F13"],["F14","F14"],["F15","F15"],["Delete","⌦",0,0,"tall"],["Home","Home"],["PageUp","PgUp"],["End","End"],["PageDown","PgDn"],0,0,0,0,["ArrowUp","↑"],0,["ArrowLeft","←"],["ArrowDown","↓"],["ArrowRight","→"]];
+  const PC_NUM=[["NumLock","Num"],["NumpadDivide","/"],["NumpadMultiply","*"],["NumpadSubtract","−"],["Numpad7","7"],["Numpad8","8"],["Numpad9","9"],["NumpadAdd","+",0,0,"tall"],["Numpad4","4"],["Numpad5","5"],["Numpad6","6"],["Numpad1","1"],["Numpad2","2"],["Numpad3","3"],["NumpadEnter","Enter",0,0,"tall"],["Numpad0","0",0,0,"wide"],["NumpadDecimal","."]];
+  const MAC_NUM=[["NumLock","Clear"],["NumpadEqual","="],["NumpadDivide","/"],["NumpadMultiply","*"],["Numpad7","7"],["Numpad8","8"],["Numpad9","9"],["NumpadSubtract","−"],["Numpad4","4"],["Numpad5","5"],["Numpad6","6"],["NumpadAdd","+"],["Numpad1","1"],["Numpad2","2"],["Numpad3","3"],["NumpadEnter","Enter",0,0,"tall"],["Numpad0","0",0,0,"wide"],["NumpadDecimal","."]];
+  const MAC_LABELS={Backspace:"Delete",Enter:"Return"};
   function keyHtml(k){
     if(!k)return "<span></span>";
     const [code,label,width,shifted,extra]=k,plain=/^(Key|Digit|Numpad\d|Space)/.test(code)||shifted;
     const inner=shifted?"<small>"+escapeHtml(shifted)+"</small>"+escapeHtml(label):escapeHtml(label);
-    return '<button type="button" class="key'+(plain?"":" alt")+(extra?" "+extra:"")+'" data-code="'+code+'" aria-label="'+escapeHtml(label||code)+'"'+(width?' style="flex:'+width+'"':"")+">"+inner+"</button>";
+    return '<button type="button" class="key'+(plain?"":" alt")+(extra?" "+extra:"")+'" data-code="'+code+'" aria-label="'+escapeHtml(label==="⌦"?"Forward delete":label||code)+'"'+(width?' style="flex:'+width+'"':"")+">"+inner+"</button>";
   }
   const row=keys=>'<div class="row">'+keys.map(k=>keyHtml(k[2]?k:[k[0],k[1],1,k[3]])).join("")+"</div>";
-  $("mainKeys").innerHTML=ROWS.map(row).join("")+'<div id="bottomRow"></div>';
-  $("navKeys").innerHTML=NAV.map(keyHtml).join("");
-  $("keypad").innerHTML=NUM.map(keyHtml).join("");
+  function drawKeys(){
+    const mac=os==="macos";
+    const rows=mac?ROWS.map(r=>r.map(k=>MAC_LABELS[k[0]]?[k[0],MAC_LABELS[k[0]],...k.slice(2)]:k)):ROWS;
+    $("mainKeys").innerHTML=[...rows,BOTTOM[os]].map(row).join("");
+    $("navKeys").innerHTML=(mac?MAC_NAV:PC_NAV).map(keyHtml).join("");
+    $("keypad").innerHTML=(mac?MAC_NUM:PC_NUM).map(keyHtml).join("");
+    bindKeyElements(document.querySelectorAll("#desk .key[data-code]"));
+  }
 
   const HOLD_MS=300;
   const pointerHolds=new Map();
@@ -191,13 +201,11 @@
     if(record){transport.releaseAll();savePref("os",next);log("KEYBOARD_LAYOUT",{os:next});}
     os=next;
     document.documentElement.dataset.os=os;
-    $("bottomRow").innerHTML=row(BOTTOM[os]);
-    bindKeyElements($("bottomRow").querySelectorAll(".key[data-code]"));
+    drawKeys();
     document.querySelectorAll("[data-os-choice]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.osChoice===os)));
     if(native)native.renderStrip();
     indexKeyElements();
   }
-  bindKeyElements(document.querySelectorAll("#desk .key[data-code]"));
   document.addEventListener("click",e=>{const b=e.target.closest("[data-os-choice]");if(b)setOs(b.dataset.osChoice,true);});
   function setKeypad(on){$("keypad").hidden=!on;$("toggleKeypad").setAttribute("aria-pressed",String(on));}
   $("toggleKeypad").addEventListener("click",()=>{const on=$("keypad").hidden;setKeypad(on);savePref("keypad",on?"1":"0");});
