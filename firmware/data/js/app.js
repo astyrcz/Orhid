@@ -444,7 +444,7 @@
   let opener=null;
   function showTab(name){
     if(name==="settings")followUpdate();
-    tabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===name)));
+    tabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===(name==="about"?"settings":name))));
     document.querySelectorAll("#panel section").forEach(s=>{s.hidden=s.id!=="tab-"+name;});
     if(name!=="paste"&&name!=="about")savePref("tab",name);
   }
@@ -465,6 +465,11 @@
   document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.open)));
   $("closePanel").addEventListener("click",closePanel);
   $("scrim").addEventListener("click",closePanel);
+  // About is a page of Settings. Going back returns to the same place in the list.
+  let settingsScroll=0;
+  const panelBody=panel.querySelector(".body");
+  $("openAbout").addEventListener("click",()=>{settingsScroll=panelBody.scrollTop;showTab("about");panelBody.scrollTop=0;$("closeAbout").focus({preventScroll:true});});
+  $("closeAbout").addEventListener("click",()=>{showTab("settings");panelBody.scrollTop=settingsScroll;$("openAbout").focus({preventScroll:true});});
   $("aboutYear").textContent=Math.max(2026,new Date().getFullYear());
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closePanel();});
 

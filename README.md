@@ -69,7 +69,7 @@ Releases before 1.3.57 made the first password from the MAC address, which anyon
 
 ## Phone and tablet
 
-Touch screens show only the trackpad, a strip of computer keys and the system keyboard. On the strip, the keyboard key shows or hides the system keyboard and the sliders key opens Network, Settings, Log and About. Tap a modifier to apply it to the next key, or hold it. Settings > Screen switches between this and the desktop layout.
+Touch screens show only the trackpad, a strip of computer keys and the system keyboard. On the strip, the keyboard key shows or hides the system keyboard and the sliders key opens Network, Settings and Log. Tap a modifier to apply it to the next key, or hold it. Settings > Screen switches between this and the desktop layout.
 
 Settings > Controlled computer picks macOS, Windows or Linux, and the keys follow. A Mac gets Option, Command and F13 to F15; Insert, Print Screen, Menu and Num Lock appear only for Windows and Linux.
 

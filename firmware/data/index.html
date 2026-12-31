@@ -43,7 +43,7 @@
 <div id="scrim" hidden></div>
 <aside id="panel" role="dialog" aria-modal="true" aria-label="Settings" hidden>
   <div class="head">
-    <div class="seg" id="tabs"><button data-tab="paste">Paste</button><button data-tab="network">Network</button><button data-tab="settings">Settings</button><button data-tab="log">Log</button><button data-tab="about">About</button></div>
+    <div class="seg" id="tabs"><button data-tab="paste">Paste</button><button data-tab="network">Network</button><button data-tab="settings">Settings</button><button data-tab="log">Log</button></div>
     <button class="btn" id="closePanel">Done</button>
   </div>
   <div class="body">
@@ -85,11 +85,12 @@
         <form id="githubKeyForm"><label for="githubKey">GitHub key</label><div class="pair"><input id="githubKey" type="password" autocomplete="off" maxlength="255"><button class="btn">Save</button><button class="btn danger" type="button" id="githubKeyRemove" hidden>Remove</button></div><div id="githubKeyMessage" class="msg" role="status"></div></form>
         <label for="otaFile">Or install a file</label><div class="pair"><input id="otaFile" type="file" accept=".bin" aria-label="Firmware file"><button class="btn" id="otaButton">Install</button></div><div id="otaMessage" class="msg" role="status"></div></div>
       <div><h2>Device</h2><div class="fact"><span>Version</span><b id="deviceVersion"></b></div><div class="fact"><span>Serial number</span><b id="deviceSerial"></b></div><div class="fact"><span>Temperature</span><b id="deviceTemp"></b></div><div class="fact"><span>Memory used</span><b id="deviceMemory"></b></div></div>
+      <div><button class="btn more" id="openAbout"><span>About Orhid</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <form id="resetForm"><h2>Erase everything</h2><p>Removes saved networks and passwords. New random passwords are printed on the serial console, so make sure you can read it.</p><div class="pair"><input id="resetPassword" type="password" aria-label="Hotspot password" placeholder="Hotspot password" autocomplete="off" required><button class="btn danger">Erase</button></div><div id="resetMessage" class="msg" role="status"></div></form>
     </section>
     <section id="tab-log" hidden><div><div class="pair"><p>Actions on this page since it was opened.</p><button class="btn" id="clearLog">Clear</button></div><div id="eventLog"></div></div></section>
     <section id="tab-about" hidden>
-      <div class="about"><img src="/icon.png" width="96" height="96" alt=""><h2>Orhid</h2><p id="aboutVersion"></p>
+      <div class="about"><button class="btn back" id="closeAbout"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Settings</button><img src="/icon.png" width="96" height="96" alt=""><h2>Orhid</h2><p id="aboutVersion"></p>
         <p>A USB keyboard and mouse you control from a browser. The name is short for Open Remote Human Interface Device.</p>
         <p>Aleksander Styrcz<br><a href="https://byaleksander.com" target="_blank" rel="noopener">© <span id="aboutYear">2026</span> byAleksander</a></p>
         <a class="btn primary" id="aboutFeedback" href="mailto:hello@byaleksander.com?subject=Orhid%20Feedback">Send Feedback</a>
