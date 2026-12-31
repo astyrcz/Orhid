@@ -1,0 +1,11 @@
+.DS_Store
+.pio/
+.venv/
+.vscode/
+__pycache__/
+
+# Built images and old copies stay on disk, not in git
+/Archive/
+/Orhid-*/
+*.zip
+*.bin

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-link="wait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" id="themeColor" content="#161718">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Orhid">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="/icon.png">
+<title>Orhid</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("orhid-theme")||localStorage.getItem("remotehid-theme")||"dark"}catch{}</script>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <span class="dot"></span><h1 id="deviceName">Orhid</h1><span id="linkText"></span>
+    <button class="btn push" id="keyboardSwitch" role="switch" aria-checked="false">Capture keyboard</button>
+    <button class="btn" id="mouseSwitch" role="switch" aria-checked="false">Capture mouse</button>
+    <button class="btn" data-open="paste">Paste</button>
+    <button class="btn" data-open="network">Network</button>
+    <button class="btn" data-open="settings">Settings</button>
+  </header>
+  <div id="desk">
+    <div class="deskbar">
+      <div class="seg" role="group" aria-label="Computer type"><button data-os-choice="macos">macOS</button><button data-os-choice="windows">Windows</button><button data-os-choice="linux">Linux</button></div>
+      <button class="btn push" id="toggleKeypad" aria-pressed="false">Number pad</button>
+      <button class="btn" data-release-all>Release all keys</button>
+    </div>
+    <div class="board"><div class="main" id="mainKeys"></div><div class="nav" id="navKeys"></div><div class="num" id="keypad" hidden></div></div>
+  </div>
+  <div id="trackpad" aria-label="Trackpad">
+    <div id="padHint">Tap to click, two fingers to right-click or scroll<br>Tap, then drag to move things</div>
+    <div id="linkNote" role="status"><span class="dot"></span><span id="linkNoteText"></span></div>
+  </div>
+  <div id="strip"></div>
+  <textarea id="nativeInput" rows="1" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="enter" name="orhid-native" aria-label="System keyboard input" tabindex="-1"></textarea>
+</div>
+
+<div id="scrim" hidden></div>
+<aside id="panel" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+  <div class="head">
+    <div class="seg" id="tabs"><button data-tab="paste">Paste</button><button data-tab="network">Network</button><button data-tab="settings">Settings</button><button data-tab="log">Log</button></div>
+    <button class="btn" id="closePanel">Done</button>
+  </div>
+  <div class="body">
+    <section id="tab-paste" hidden>
+      <div><h2>Type a text on the computer</h2><p>Click where the text should go on the computer, then paste here. Typing starts at once. New lines press Enter.</p>
+        <textarea id="pasteBox" rows="6" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Text to type" placeholder="Paste here"></textarea>
+        <div class="pair"><button class="btn primary" id="pasteType">Type it</button><button class="btn" id="pasteClear">Clear</button></div>
+        <div id="pasteMessage" class="msg" role="status"></div>
+        <label for="pasteSpeed">Speed</label><select id="pasteSpeed"><option value="0">Fastest</option><option value="4">Medium, if letters go missing</option><option value="15">Slow, for remote desktops</option></select></div>
+    </section>
+    <section id="tab-network">
+      <div>
+        <p id="setupWarning" class="msg error" hidden>This device still uses its first password, which people nearby can work out. Change the hotspot password below and the app password in Settings.</p>
+        <div class="fact"><span>Wi-Fi</span><b id="wifiState">Checking…</b></div>
+        <div class="fact"><span>Hotspot</span><b id="hotspotState"></b></div>
+        <div class="fact"><span>Address</span><a id="deviceUrl" href="http://orhid.local">orhid.local</a></div>
+      </div>
+      <div><h2>Join a network</h2><button class="btn primary" id="scanWifi">Scan for networks</button><div id="wifiMessage" class="msg" role="status"></div><div id="wifiNetworks"></div></div>
+      <div><h2>Saved networks</h2><div id="savedNetworks"></div></div>
+      <form id="apPasswordForm"><h2>Hotspot password</h2>
+        <label for="apPasswordCurrent">Current password</label><input id="apPasswordCurrent" type="password" autocomplete="off" minlength="8" maxlength="63" required>
+        <label for="apPasswordInput">New password</label><div class="pair"><input id="apPasswordInput" type="password" autocomplete="new-password" minlength="8" maxlength="63" required><button class="btn">Save</button></div>
+        <div id="apMessage" class="msg" role="status"></div></form>
+    </section>
+    <section id="tab-settings" hidden>
+      <div><h2>Controlled computer</h2><div class="pair"><div class="seg" role="group" aria-label="Computer type"><button data-os-choice="macos">macOS</button><button data-os-choice="windows">Windows</button><button data-os-choice="linux">Linux</button></div><button class="btn" data-release-all>Release all</button></div></div>
+      <div><h2>Appearance</h2>
+        <label for="themeSelect">Theme</label><select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select>
+        <label for="screenSelect">Screen</label><select id="screenSelect"><option value="auto">Automatic</option><option value="touch">Phone and tablet</option><option value="desktop">Desktop</option></select></div>
+      <form id="controlPasswordForm"><h2>App password</h2>
+        <label for="controlPasswordCurrent">Current password or token</label><input id="controlPasswordCurrent" type="password" autocomplete="current-password" minlength="8" maxlength="63" required>
+        <label for="controlPasswordInput">New password</label><div class="pair"><input id="controlPasswordInput" type="password" autocomplete="new-password" minlength="8" maxlength="63" required><button class="btn">Save</button></div>
+        <div id="controlMessage" class="msg" role="status"></div></form>
+      <form id="deviceNameForm"><h2>Device name</h2><div class="pair"><input id="deviceNameInput" aria-label="Device name" maxlength="32" autocomplete="off" required><button class="btn">Save</button></div><div id="nameMessage" class="msg" role="status"></div></form>
+      <div><h2>Wi-Fi power</h2><select aria-label="Wi-Fi power" id="wifiTxPower"><option value="20">2 dBm · lowest</option><option value="50">5 dBm</option><option value="70">7 dBm</option><option value="85">8.5 dBm</option><option value="110">11 dBm</option><option value="130">13 dBm</option><option value="150">15 dBm</option><option value="170">17 dBm</option><option value="185">18.5 dBm</option><option value="195">19.5 dBm · default</option></select><div id="powerMessage" class="msg" role="status"></div></div>
+      <div><h2>Firmware update</h2>
+        <div class="pair"><button class="btn" id="updateCheck">Check GitHub for updates</button><button class="btn primary" id="updateInstall" hidden></button></div>
+        <div id="updateMessage" class="msg" role="status"></div>
+        <form id="githubKeyForm"><label for="githubKey">GitHub key</label><div class="pair"><input id="githubKey" type="password" autocomplete="off" maxlength="255"><button class="btn">Save</button><button class="btn danger" type="button" id="githubKeyRemove" hidden>Remove</button></div><div id="githubKeyMessage" class="msg" role="status"></div></form>
+        <label for="otaFile">Or install a file</label><div class="pair"><input id="otaFile" type="file" accept=".bin" aria-label="Firmware file"><button class="btn" id="otaButton">Install</button></div><div id="otaMessage" class="msg" role="status"></div></div>
+      <div><h2>Device</h2><div class="fact"><span>Version</span><b id="deviceVersion"></b></div><div class="fact"><span>Serial number</span><b id="deviceSerial"></b></div><div class="fact"><span>Temperature</span><b id="deviceTemp"></b></div><div class="fact"><span>Memory used</span><b id="deviceMemory"></b></div></div>
+      <form id="resetForm"><h2>Erase everything</h2><p>Removes saved networks and passwords. New random passwords are printed on the serial console, so make sure you can read it.</p><div class="pair"><input id="resetPassword" type="password" aria-label="Hotspot password" placeholder="Hotspot password" autocomplete="off" required><button class="btn danger">Erase</button></div><div id="resetMessage" class="msg" role="status"></div></form>
+    </section>
+    <section id="tab-log" hidden><div><div class="pair"><p>Actions on this page since it was opened.</p><button class="btn" id="clearLog">Clear</button></div><div id="eventLog"></div></div></section>
+  </div>
+</aside>
+<script src="/js/gate.js"></script>
+<script src="/js/mobile.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

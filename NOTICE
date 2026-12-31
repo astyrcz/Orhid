@@ -1,0 +1,44 @@
+Orhid
+Copyright 2026 Aleksander Styrcz
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+The names and icon are not part of that license. See TRADEMARKS.md.
+
+---------------------------------------------------------------------------
+Third-party software
+
+These parts keep their own licenses.
+
+Included in this repository:
+
+  TinyUSB, HID device driver (modified)
+  firmware/src/tinyusb_hid/hid_device_multi.c
+  Copyright (c) 2019 Ha Thach (tinyusb.org)
+  MIT License, full text at the top of that file
+
+Downloaded during the build and included in the firmware files:
+
+  ESPAsyncWebServer 3.12.1
+  Copyright 2016-2026 Hristo Gochkov, Mathieu Carbou, Emil Muratov, Will Miles
+  GNU LGPL 3.0 or later
+  https://github.com/ESP32Async/ESPAsyncWebServer
+
+  AsyncTCP
+  Copyright 2016-2026 Hristo Gochkov, Mathieu Carbou, Emil Muratov, Will Miles
+  GNU LGPL 3.0 or later
+  https://github.com/ESP32Async/AsyncTCP
+
+  ArduinoJson 7.4.3
+  Copyright 2014-2026 Benoit Blanchon
+  MIT License
+  https://github.com/bblanchon/ArduinoJson
+
+  Arduino core for the ESP32 2.0.17
+  Copyright Espressif Systems, the Arduino team and contributors
+  GNU LGPL 2.1 or later
+  https://github.com/espressif/arduino-esp32
+
+  ESP-IDF, as supplied with the Arduino core
+  Copyright Espressif Systems and contributors
+  Apache License 2.0, with components under other licenses
+  https://github.com/espressif/esp-idf
