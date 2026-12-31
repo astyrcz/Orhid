@@ -4,7 +4,7 @@
 #define AP_IP_2 10
 #define AP_IP_3 10
 #define AP_IP_4 10
-#define ORHID_VERSION "1.4.1"
+#define ORHID_VERSION "1.4.2"
 // Updates come from the releases of this GitHub repository.
 #define ORHID_REPO "astyrcz/Orhid"
 #define ORHID_MAX_BODY 512
